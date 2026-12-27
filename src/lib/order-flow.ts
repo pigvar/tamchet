@@ -25,6 +25,7 @@ export const ORDER_ACTIONS: readonly OrderAction[] = [
 
 export type BoardOrder = {
   id: string;
+  source: "customer" | "staff"; // staff = a walk-in order added at the counter
   queueNumber: number;
   earlierDay: string | null; // null = today, "yesterday", or a date like "24/12": numbers restart at midnight
   status: OrderStatus;

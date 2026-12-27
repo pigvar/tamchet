@@ -1,6 +1,6 @@
 # Database
 
-The database is PostgreSQL on Supabase. The SQL is in the [../supabase/](../supabase/) folder: `schema.sql`, then `001` to `015`, run in that order (see the README).
+The database is PostgreSQL on Supabase. The SQL is in the [../supabase/](../supabase/) folder: `schema.sql`, then `001` to `016`, run in that order (see the README).
 
 Every table that belongs to a shop has `shop_id`, so each shop only sees its own data (see row-level security in [architecture.md](architecture.md)).
 
@@ -85,7 +85,7 @@ The shop's dine-in tables. Named `dining_tables` because "tables" is confusing i
 | label | text | What the QR shows and opens, like `5` or `Window 2`. Unique per shop |
 | sort_order | int | Position on the tables page |
 
-### orders (002, with columns from 010, 011, 012, 014)
+### orders (002, with columns from 010, 011, 012, 014, 016)
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -102,6 +102,7 @@ The shop's dine-in tables. Named `dining_tables` because "tables" is confusing i
 | payment_status | text | `unpaid`, `paid`, or `refunded` (a paid order that was cancelled) |
 | paid_by | text | How it was really paid: `cash` or `khqr` (014) |
 | paid_at | timestamptz | When it was marked paid. Empty for orders paid before 014 |
+| source | text | `customer` (online) or `staff` (walk-in, added at the counter) (016) |
 | request_id | uuid | Made by the phone, unique per shop, so an order sent twice is saved once (014) |
 | total | int | Order total, smallest unit |
 | cancel_reason | text | Required when cancelled; the customer sees it. `tamchet:unpaid` = cancelled by the timed job, shown in the reader's language |
@@ -126,7 +127,7 @@ Which Telegram chat gets each shop's alerts (`chat_id`, `chat_title`), plus a on
 
 | Function | Who calls it | What it does |
 | --- | --- | --- |
-| `place_order` (007, 014) | customers | Checks everything, prices from the database, queue number, saves the order |
+| `place_order` (007, 014, 016) | customers, and staff for walk-in orders | Checks everything, prices from the database, queue number, saves the order |
 | `get_order_status` (008) | customers | One order's status, without name or phone |
 | `get_wait` (012, 014) | customers | Orders waiting and rough minutes; for an order also "late" |
 | `link_telegram_chat`, `claim_order_alert` (010) | the website | Connects a chat; gets one order's alert once |

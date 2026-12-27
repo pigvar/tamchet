@@ -39,10 +39,11 @@ Version 1 is **pickup and dine-in only**. No delivery yet.
 1. **Sign-up:** shop name, shop link and currency. Logo and automatic opening hours come later. An open/closed switch on the dashboard and order screen stops new orders.
 2. **Menu manager:** add drinks, option groups (like "Size" or "Toppings") and the price of each option.
 3. **Live order screen:** new orders appear by themselves. Staff tap to move an order along (paid, making, ready, done).
-4. **Telegram alert:** a message to the shop's Telegram for every new order.
-5. **Today's sales:** the total of paid orders today, split by cash and KHQR.
-6. **Table QR codes:** add tables, then download or print a QR for each table and one for pickup.
-7. **Khmer or English** on every shop page, and for the Telegram alerts.
+4. **Walk-in orders:** staff add an order at the counter in a few taps, take payment and get the queue number.
+5. **Telegram alert:** a message to the shop's Telegram for every online order.
+6. **Today's sales:** the total of paid orders today, split by cash and KHQR.
+7. **Table QR codes:** add tables, then download or print a QR for each table and one for pickup.
+8. **Khmer or English** on every shop page, and for the Telegram alerts.
 
 ## Rules for no-shows (pickup)
 

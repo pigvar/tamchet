@@ -15,14 +15,14 @@ import { parseCart, readCartText, saveCart, subscribeToCart, type CartLine } fro
 import { MAX_NAME_LENGTH, type CheckoutRequest, type OrderType } from "@/lib/checkout";
 import { cupLook } from "@/lib/cup";
 import { shopLink } from "@/lib/links";
+import type { MenuDrink } from "@/lib/menu-data";
+import { matchLines } from "@/lib/order-lines";
 import { forgetRequestId, requestIdFor } from "@/lib/order-request";
 import { formatPrice, type Currency } from "@/lib/money";
 import type { PaymentMethod } from "@/lib/payment";
 import { t, type Dictionary } from "@/i18n";
 import { BottomBar, MAIN_BUTTON } from "../customer-ui";
 import { placeOrder } from "./actions";
-import type { MenuDrink } from "./menu-data";
-import { matchLines } from "./order-lines";
 
 type Props = {
   shop: {
@@ -93,7 +93,7 @@ export function CheckoutForm({ shop, table, menu, words, menuLink, keep }: Props
     startTransition(async () => {
       let result: Awaited<ReturnType<typeof placeOrder>>;
       try {
-        result = await placeOrder({ ...order, requestId: requestIdFor(order) });
+        result = await placeOrder({ ...order, requestId: requestIdFor(shop.slug, order) });
       } catch (error) {
         // The signal dropped, so we can't know if the shop got it. Sending it again is safe.
         console.error("No answer after sending the order.", error);

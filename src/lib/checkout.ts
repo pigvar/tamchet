@@ -52,6 +52,24 @@ export function pickupTimeIsOk(hhmm: string, now: Date): boolean {
 
 type Checked = { ok: true; value: CheckoutRequest } | { ok: false; error: CheckoutError };
 
+// Checks the shape of the drinks in an order. null when something is wrong.
+export function checkLines(input: unknown): CheckoutRequest["lines"] | null {
+  if (!Array.isArray(input) || input.length === 0 || input.length > MAX_LINES) return null;
+  const lines: CheckoutRequest["lines"] = [];
+  for (const raw of input) {
+    const line = (raw ?? {}) as Record<string, unknown>;
+    const quantity = line.quantity;
+    const optionIds = line.optionIds;
+    if (typeof line.menuItemId !== "string" || !isUuid(line.menuItemId)) return null;
+    if (!Number.isInteger(quantity) || (quantity as number) < 1 || (quantity as number) > MAX_QUANTITY) return null;
+    if (!Array.isArray(optionIds) || optionIds.length > MAX_OPTIONS_PER_LINE) return null;
+    if (!optionIds.every((id) => typeof id === "string" && isUuid(id))) return null;
+    if (new Set(optionIds).size !== optionIds.length) return null;
+    lines.push({ menuItemId: line.menuItemId, optionIds: optionIds as string[], quantity: quantity as number });
+  }
+  return lines;
+}
+
 // Checks the shape of what the phone sent. The server then checks it against the
 // database (shop open, table exists, drinks and options belong to the shop).
 export function checkCheckout(input: unknown, now: Date): Checked {
@@ -61,23 +79,8 @@ export function checkCheckout(input: unknown, now: Date): Checked {
   const slug = typeof data.slug === "string" ? data.slug : "";
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { ok: false, error: "errorGeneric" };
 
-  if (!Array.isArray(data.lines) || data.lines.length === 0 || data.lines.length > MAX_LINES) {
-    return { ok: false, error: "errorCart" };
-  }
-  const lines: CheckoutRequest["lines"] = [];
-  for (const raw of data.lines) {
-    const line = (raw ?? {}) as Record<string, unknown>;
-    const quantity = line.quantity;
-    const optionIds = line.optionIds;
-    if (typeof line.menuItemId !== "string" || !isUuid(line.menuItemId)) return { ok: false, error: "errorCart" };
-    if (!Number.isInteger(quantity) || (quantity as number) < 1 || (quantity as number) > MAX_QUANTITY) {
-      return { ok: false, error: "errorCart" };
-    }
-    if (!Array.isArray(optionIds) || optionIds.length > MAX_OPTIONS_PER_LINE) return { ok: false, error: "errorCart" };
-    if (!optionIds.every((id) => typeof id === "string" && isUuid(id))) return { ok: false, error: "errorCart" };
-    if (new Set(optionIds).size !== optionIds.length) return { ok: false, error: "errorCart" };
-    lines.push({ menuItemId: line.menuItemId, optionIds: optionIds as string[], quantity: quantity as number });
-  }
+  const lines = checkLines(data.lines);
+  if (!lines) return { ok: false, error: "errorCart" };
 
   const orderType = data.orderType;
   if (orderType !== "dine_in" && orderType !== "pickup") return { ok: false, error: "errorGeneric" };

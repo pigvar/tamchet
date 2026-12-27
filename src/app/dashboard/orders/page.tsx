@@ -20,6 +20,7 @@ import { OwnerLangToggle } from "../../lang/owner-lang-toggle";
 
 type Row = {
   id: string;
+  source: BoardOrder["source"];
   order_date: string;
   queue_number: number;
   status: BoardOrder["status"];
@@ -79,7 +80,8 @@ async function OrdersContent() {
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id, order_date, queue_number, status, payment_status, payment_method, paid_by, order_type, pickup_at, customer_name, customer_phone, cancel_reason, total, created_at, paid_at, ready_at, dining_tables(label), order_items(item_name, quantity, order_item_options(*))",
+      // "*" keeps the screen working if a new column's SQL file wasn't run yet
+      "*, dining_tables(label), order_items(item_name, quantity, order_item_options(*))",
     )
     .eq("shop_id", shop.id)
     .or(boardFilter(now))
@@ -106,6 +108,7 @@ async function OrdersContent() {
 
   const orders: BoardOrder[] = rows.map((row) => ({
     id: row.id,
+    source: row.source ?? "customer",
     queueNumber: row.queue_number,
     earlierDay: earlierDay(row.order_date, now),
     status: row.status,
@@ -139,7 +142,12 @@ async function OrdersContent() {
         </Link>
         <OwnerLangToggle lang={lang} from="/dashboard/orders" />
       </div>
-      <h1 className="text-2xl font-bold">{t(words.orders.title, { shop: shop.name })}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">{t(words.orders.title, { shop: shop.name })}</h1>
+        <Link href="/dashboard/orders/new" className="flex min-h-13 items-center rounded-full bg-ink px-6 text-lg font-bold text-white">
+          {words.newOrder.open}
+        </Link>
+      </div>
       <ShopOpenSwitch isOpen={shop.is_open} from="/dashboard/orders" words={words} />
       {error ? <p className="rounded bg-red-50 p-3 font-semibold text-red-700">{words.errors.reload}</p> : null}
       <OrdersBoard

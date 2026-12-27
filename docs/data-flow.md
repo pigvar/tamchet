@@ -24,6 +24,10 @@
 9. **Not collected.** A timed job marks ready orders that pass the hold time as `not_collected`.
 10. **Today's sales** = the sum of all **paid** orders today (Cambodia date), leaving out cancelled orders. Paid orders nobody collected count, because the shop kept the money. A paid order that is cancelled shows "Refund needed" until staff tap **Refunded**.
 
+## Walk-in orders
+
+Staff tap **New order** on the order screen, build the order and tap **Cash** or **KHQR**. It goes through the same `place_order` function, so prices, option rules and queue numbers are the same. The differences: it only works with the shop's own login, it works while the shop is closed to online orders, it needs no phone number, it can be saved as already paid, and it sends no Telegram message. "Pay later" takeaway orders wait under "Waiting for payment".
+
 ## Key logic
 
 ### Price

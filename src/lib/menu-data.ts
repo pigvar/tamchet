@@ -1,9 +1,9 @@
 // Loads a shop's whole menu (drinks, option groups, options that aren't sold out)
 // in three queries. Checkout needs it to show names and prices for what is in the
-// order, and the server needs it to check an order before saving it.
+// order, and staff need it to build a walk-in order.
 
 import type { createClient } from "@/lib/supabase/server";
-import type { BuilderGroup } from "@/lib/builder";
+import type { BuilderGroup } from "./builder";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 

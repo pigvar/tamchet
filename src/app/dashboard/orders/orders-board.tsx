@@ -66,10 +66,10 @@ export function OrdersBoard({ shop, holdMinutes, orders, words }: Props) {
     };
   }, [router, shopId]);
 
-  // Beep when an order we haven't seen before appears.
+  // Beep when a customer's order we haven't seen before appears. Staff know about their own.
   useEffect(() => {
     const ids = new Set(orders.map((order) => order.id));
-    if (seen.current && audio && orders.some((order) => !seen.current!.has(order.id))) beep(audio);
+    if (seen.current && audio && orders.some((order) => order.source !== "staff" && !seen.current!.has(order.id))) beep(audio);
     seen.current = ids;
   }, [orders, audio]);
 
@@ -232,7 +232,10 @@ function OrderCard({ order, shop, now, holdMinutes, words }: CardProps) {
           {order.earlierDay ? (
             <p className="mt-2 w-fit rounded-full bg-amber-100 px-3 py-0.5 font-semibold text-amber-900">{order.earlierDay === "yesterday" ? words.orders.yesterday : order.earlierDay}</p>
           ) : null}
-          <p className="mt-2 text-lg font-bold">{where}</p>
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-lg font-bold">
+            {where}
+            {order.source === "staff" ? <span className="rounded-full border-2 border-gray-300 px-2 text-sm font-medium">{words.orders.walkIn}</span> : null}
+          </p>
         </div>
         <div className="flex flex-col items-end gap-1.5">
           {/* The server's clock and this screen's can be a minute apart, which is fine here */}
