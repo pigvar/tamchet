@@ -1,10 +1,10 @@
 // Matches what is saved on the phone (ids only) with the shop's menu.
 // A line is dropped when its drink or one of its options is gone or sold out,
 // or when its picks no longer follow the group limits (the shop changed them).
-// The checkout page uses this for display, and the server uses it again to check.
+// Checkout and the staff's walk-in screen use this to show the order.
 
-import { groupProblem, linePrice, type BuilderGroup, type Picks } from "@/lib/builder";
-import type { CartLine } from "@/lib/cart";
+import { groupProblem, linePrice, type BuilderGroup, type Picks } from "./builder";
+import type { CartLine } from "./cart";
 import type { MenuDrink } from "./menu-data";
 
 export type OrderLine = {

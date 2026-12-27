@@ -5,12 +5,12 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { shopLink } from "@/lib/links";
+import { loadMenu } from "@/lib/menu-data";
 import type { Currency } from "@/lib/money";
 import { paymentMethodsFor } from "@/lib/payment";
 import { getDictionary, pickLang } from "@/i18n";
 import { BackHeader, BrandPage, BrandTop, CustomerPage, Sheet } from "../customer-ui";
 import { CheckoutForm } from "./checkout-form";
-import { loadMenu } from "./menu-data";
 
 type Props = {
   params: Promise<{ slug: string }>;
