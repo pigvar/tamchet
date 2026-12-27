@@ -5,10 +5,24 @@
 // The function only accepts it from this shop's own login (supabase/016_walk_in_orders.sql).
 
 import { revalidatePath } from "next/cache";
+import { shopLink } from "@/lib/links";
+import { siteOrigin } from "@/lib/site-url";
 import { createClient } from "@/lib/supabase/server";
+import { qrDataUrl } from "@/lib/tables";
 import { checkWalkIn, type WalkInError } from "@/lib/walk-in";
 
-export type WalkInResult = { ok: true; queueNumber: number; total: number } | { ok: false; error: WalkInError };
+// followQr: a QR picture of the order's status page, or null if it could not be made.
+export type WalkInResult = { ok: true; queueNumber: number; total: number; followQr: string | null } | { ok: false; error: WalkInError };
+
+// The order is already saved here, so a problem with the picture must not look like a failed order.
+async function followQr(slug: string, orderId: string, table: string | null): Promise<string | null> {
+  try {
+    return await qrDataUrl((await siteOrigin()) + shopLink(slug, `/order/${orderId}`, { table }));
+  } catch (error) {
+    console.error("Could not make the QR for a walk-in order.", error);
+    return null;
+  }
+}
 
 export async function placeWalkIn(input: unknown): Promise<WalkInResult> {
   const order = checkWalkIn(input);
@@ -40,6 +54,11 @@ export async function placeWalkIn(input: unknown): Promise<WalkInResult> {
   }
 
   revalidatePath("/dashboard/orders");
-  const saved = data as { queueNumber: number; total: number };
-  return { ok: true, queueNumber: saved.queueNumber, total: saved.total };
+  const saved = data as { orderId: string; queueNumber: number; total: number };
+  return {
+    ok: true,
+    queueNumber: saved.queueNumber,
+    total: saved.total,
+    followQr: await followQr(shop.slug, saved.orderId, order.table),
+  };
 }

@@ -28,7 +28,7 @@ type Props = { shop: Shop; menu: MenuDrink[]; tables: string[]; words: OwnerWord
 
 // The drink being chosen. index is its place in the order, or null for a new one.
 type Editing = { drink: MenuDrink; picks: Picks; quantity: number; index: number | null };
-type Saved = { queueNumber: number; total: number; paid: boolean };
+type Saved = { queueNumber: number; total: number; paid: boolean; followQr: string | null };
 
 const BIG_BUTTON = "min-h-14 rounded-full bg-ink px-5 text-lg font-bold text-white disabled:opacity-40";
 const SMALL_BUTTON = "min-h-11 rounded-full border-2 border-gray-300 px-4 font-medium disabled:opacity-40";
@@ -96,7 +96,7 @@ export function WalkInForm({ shop, menu, tables, words: allWords }: Props) {
         return;
       }
       forgetRequestId(requestKey);
-      setSaved({ queueNumber: result.queueNumber, total: result.total, paid: paidBy !== null });
+      setSaved({ queueNumber: result.queueNumber, total: result.total, paid: paidBy !== null, followQr: result.followQr });
     });
   }
 
@@ -119,6 +119,13 @@ export function WalkInForm({ shop, menu, tables, words: allWords }: Props) {
         <p className={`rounded-full px-4 py-1 text-lg font-bold ${saved.paid ? "bg-green-700 text-white" : "bg-amber-100 text-amber-900"}`}>
           {t(saved.paid ? words.paid : words.notPaid, { amount })}
         </p>
+        {/* Optional for the customer: the number alone is enough */}
+        {saved.followQr ? (
+          <div className="flex flex-col items-center gap-2">
+            <Image src={saved.followQr} alt={words.followQr} width={208} height={208} unoptimized className="h-52 w-52 rounded-xl bg-white" />
+            <p className="text-sm">{words.followQr}</p>
+          </div>
+        ) : null}
         <button type="button" onClick={nextOrder} className={`${BIG_BUTTON} w-full`}>
           {words.next}
         </button>
