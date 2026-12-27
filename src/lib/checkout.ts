@@ -5,6 +5,7 @@
 import { MAX_QUANTITY } from "./builder";
 import { isUuid } from "./menu";
 import { isPaymentMethod, type PaymentMethod } from "./payment";
+import { MAX_LABEL } from "./tables";
 
 export const MAX_LINES = 20;
 export const MAX_OPTIONS_PER_LINE = 40;
@@ -88,7 +89,7 @@ export function checkCheckout(input: unknown, now: Date): Checked {
   let table: string | null = null;
   let pickupAt: string | null = null;
   if (orderType === "dine_in") {
-    table = typeof data.table === "string" ? data.table.trim().slice(0, 10) : "";
+    table = typeof data.table === "string" ? data.table.trim().slice(0, MAX_LABEL) : "";
     if (!table) return { ok: false, error: "errorTable" };
   } else if (data.pickupAt !== null && data.pickupAt !== undefined) {
     if (typeof data.pickupAt !== "string" || !pickupTimeIsOk(data.pickupAt, now)) return { ok: false, error: "errorTime" };

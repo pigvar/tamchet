@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { shopLink } from "@/lib/links";
+import { MAX_LABEL } from "@/lib/tables";
 import { loadMenu } from "@/lib/menu-data";
 import type { Currency } from "@/lib/money";
 import { paymentMethodsFor } from "@/lib/payment";
@@ -23,7 +24,7 @@ async function Checkout({ params, searchParams }: Props) {
   const query = await searchParams;
   const lang = pickLang(query.lang);
   const words = getDictionary(lang);
-  const tableParam = query.table?.trim().slice(0, 10) || null;
+  const tableParam = query.table?.trim().slice(0, MAX_LABEL) || null;
 
   const supabase = await createClient();
   const { data: shop } = await supabase

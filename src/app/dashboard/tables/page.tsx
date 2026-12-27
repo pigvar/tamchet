@@ -7,7 +7,7 @@ import { t } from "@/i18n";
 import { errorText, getOwnerWords, type OwnerWords } from "@/i18n/owner";
 import { getOwnerLang } from "@/lib/owner-lang";
 import { siteOrigin } from "@/lib/site-url";
-import { orderLink, qrDataUrl, qrFileName } from "@/lib/tables";
+import { MAX_LABEL, orderLink, qrDataUrl, qrFileName } from "@/lib/tables";
 import { OwnerLangToggle } from "../../lang/owner-lang-toggle";
 import { addTables, deleteTable } from "./actions";
 import { PrintButton } from "./print-button";
@@ -95,7 +95,7 @@ async function TablesContent({ searchParams }: Props) {
         <label htmlFor="labels" className="font-semibold">
           {words.tables.addLabel}
         </label>
-        <input id="labels" name="labels" required maxLength={20} placeholder={words.tables.addPlaceholder} className="rounded border p-2" />
+        <input id="labels" name="labels" required maxLength={MAX_LABEL} placeholder={words.tables.addPlaceholder} className="rounded border p-2" />
         <button className="rounded bg-black p-2 text-white">{words.tables.addButton}</button>
       </form>
       <div className="print:hidden">

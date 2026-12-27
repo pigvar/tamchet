@@ -3,7 +3,7 @@
 import QRCode from "qrcode";
 import type { OwnerError } from "@/i18n/owner";
 
-const MAX_LABEL = 20;
+export const MAX_LABEL = 20;
 const MAX_AT_ONCE = 50;
 
 // Reads what the owner typed: one table ("5", "Window 2") or a range of numbers ("1-10").

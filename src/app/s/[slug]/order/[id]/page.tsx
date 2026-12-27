@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { shopLink } from "@/lib/links";
+import { MAX_LABEL } from "@/lib/tables";
 import { isUuid } from "@/lib/menu";
 import type { Currency } from "@/lib/money";
 import type { OrderStatusView } from "@/lib/order-status";
@@ -25,7 +26,7 @@ async function OrderPage({ params, searchParams }: Props) {
   const query = await searchParams;
   const lang = pickLang(query.lang);
   const words = getDictionary(lang);
-  const tableParam = query.table?.trim().slice(0, 10) || null;
+  const tableParam = query.table?.trim().slice(0, MAX_LABEL) || null;
   if (!isUuid(id)) notFound();
 
   const supabase = await createClient();

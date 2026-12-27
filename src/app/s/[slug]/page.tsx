@@ -12,6 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatPrice, type Currency } from "@/lib/money";
 import { getDictionary, pickLang, t } from "@/i18n";
 import { shopLink } from "@/lib/links";
+import { MAX_LABEL } from "@/lib/tables";
 import { levelColour, levelWords, shopWaitLine, type WaitInfo } from "@/lib/wait";
 import { CartBar } from "./cart-bar";
 import { BrandPage, BrandTop, CustomerPage, Sheet } from "./customer-ui";
@@ -30,8 +31,8 @@ async function Menu({ params, searchParams }: Props) {
   const query = await searchParams;
   const lang = pickLang(query.lang);
   const words = getDictionary(lang);
-  // A table label is short, like "5" or "A2". Anything longer is ignored.
-  const tableParam = query.table?.trim().slice(0, 10) || null;
+  // A table label is short, like "5" or "Window seat 2". Anything longer is ignored.
+  const tableParam = query.table?.trim().slice(0, MAX_LABEL) || null;
 
   const supabase = await createClient();
   const { data: shop } = await supabase

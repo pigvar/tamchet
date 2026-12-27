@@ -8,6 +8,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import type { BuilderGroup } from "@/lib/builder";
 import { shopLink } from "@/lib/links";
+import { MAX_LABEL } from "@/lib/tables";
 import { isUuid } from "@/lib/menu";
 import type { Currency } from "@/lib/money";
 import { getDictionary, pickLang } from "@/i18n";
@@ -25,7 +26,7 @@ async function Builder({ params, searchParams }: Props) {
   const query = await searchParams;
   const lang = pickLang(query.lang);
   const words = getDictionary(lang);
-  const table = query.table?.trim().slice(0, 10) || null;
+  const table = query.table?.trim().slice(0, MAX_LABEL) || null;
   const keep = { table, lang: query.lang ? lang : null };
   const menuLink = shopLink(slug, "", keep);
   const checkoutLink = shopLink(slug, "/checkout", keep);
