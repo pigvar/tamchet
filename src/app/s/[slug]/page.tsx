@@ -16,6 +16,7 @@ import { levelColour, levelWords, shopWaitLine, type WaitInfo } from "@/lib/wait
 import { CartBar } from "./cart-bar";
 import { BrandPage, BrandTop, CustomerPage, Sheet } from "./customer-ui";
 import { LangToggle } from "./lang-toggle";
+import { MyOrders } from "./my-orders";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -102,6 +103,7 @@ async function Menu({ params, searchParams }: Props) {
       </BrandTop>
 
       <Sheet className="gap-3 pt-5 pb-28">
+        <MyOrders slug={slug} currency={currency} words={words} keep={keep} />
         <h2 className="text-xl leading-normal font-bold">{words.menu}</h2>
         {drinks && drinks.length > 0 ? (
           <ul className={`grid grid-cols-2 gap-3 ${shop.is_open ? "" : "opacity-50"}`}>
