@@ -219,6 +219,7 @@
     "number": "Order number",
     "paid": "Paid: {amount}",
     "notPaid": "Not paid yet: {amount}",
+    "followQr": "Scan to see when your drink is ready",
     "next": "Next order",
     "someRemoved": "Something just sold out or changed, so it was taken off. Please check the order.",
     "connection": "No answer. Check the internet and tap again. The same order won't be saved twice.",

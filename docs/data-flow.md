@@ -26,7 +26,7 @@
 
 ## Walk-in orders
 
-Staff tap **New order** on the order screen, build the order and tap **Cash** or **KHQR**. It goes through the same `place_order` function, so prices, option rules and queue numbers are the same. The differences: it only works with the shop's own login, it works while the shop is closed to online orders, it needs no phone number, it can be saved as already paid, and it sends no Telegram message. "Pay later" takeaway orders wait under "Waiting for payment".
+Staff tap **New order** on the order screen, build the order and tap **Cash** or **KHQR**. It goes through the same `place_order` function, so prices, option rules and queue numbers are the same. The differences: it only works with the shop's own login, it works while the shop is closed to online orders, it needs no phone number, it can be saved as already paid, and it sends no Telegram message. "Pay later" takeaway orders wait under "Waiting for payment". After saving, a QR lets the customer follow the order on their phone, if they want to.
 
 ## Key logic
 
