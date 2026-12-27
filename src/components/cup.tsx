@@ -126,12 +126,20 @@ type CupProps = {
   shopName: string;
 };
 
-// The round shape behind the cup. It grows and shrinks together with the cup.
-export function CupHalo({ size, colour }: { size: number; colour: string }) {
+// A soft light behind the cup, to keep the eye on the drink. It is brightest at the cup and
+// fades out before the labels, so no edge cuts through words. It grows and shrinks with the cup.
+// It sits behind all text, so the page around it needs "isolate" and "overflow-x-clip".
+const LIGHT =
+  "radial-gradient(closest-side, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.4) 40%, rgb(255 255 255 / 0.12) 68%, transparent)";
+
+// "left" is the middle of the cup, like "30%".
+export function CupHalo({ size, left }: { size: number; left: string }) {
   return (
-    <g className={styles.cup} style={{ transform: `scale(${cupScale(size)})` }}>
-      <circle cx={CUP_MIDDLE} cy="186" r="148" fill={colour} opacity="0.12" />
-    </g>
+    <div
+      aria-hidden="true"
+      className={`absolute top-[57%] -z-10 aspect-square w-[118%] -translate-1/2 rounded-full ${styles.halo}`}
+      style={{ left, backgroundImage: LIGHT, transform: `scale(${cupScale(size)})` }}
+    />
   );
 }
 

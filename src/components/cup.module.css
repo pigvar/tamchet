@@ -5,6 +5,11 @@
   transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.6, 1);
 }
 
+/* The same movement as the cup, so they grow together */
+.halo {
+  transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.6, 1);
+}
+
 .tea {
   transition: fill 0.5s ease;
 }
@@ -40,6 +45,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cup,
+  .halo,
   .tea,
   .syrup,
   .pile,

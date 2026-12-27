@@ -63,6 +63,7 @@ export function CupStage({ groups, picks, openId, onOpen, shop, ink, drinkName, 
   return (
     // Never taller than 42% of the screen, so the choices stay in view on small phones.
     <div className="relative mx-auto" style={{ width: `min(100%, calc(42svh * ${STAGE.width / STAGE.height}))`, color: ink }}>
+      <CupHalo size={look.size} left={`${((cupLeft + CUP_WIDTH / 2) / STAGE.width) * 100}%`} />
       <svg
         viewBox={`0 0 ${STAGE.width} ${STAGE.height}`}
         className="block w-full overflow-visible"
@@ -77,7 +78,6 @@ export function CupStage({ groups, picks, openId, onOpen, shop, ink, drinkName, 
           viewBox={`${CUP_VIEW.x} ${CUP_VIEW.y} ${CUP_VIEW.width} ${CUP_VIEW.height}`}
           overflow="visible"
         >
-          <CupHalo size={look.size} colour={ink} />
           <Cup look={look} brandColour={shop.brandColour} logoUrl={shop.logoUrl} shopName={shop.name} />
         </svg>
         {labels.map(({ group, spot, y }) => {

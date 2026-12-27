@@ -22,7 +22,7 @@ export function CustomerPage({ children }: { children: ReactNode }) {
 // Fills the page with the shop's colour. The Sheet covers the lower part.
 export function BrandPage({ lang, colour, children }: { lang: Lang; colour: string; children: ReactNode }) {
   return (
-    <div lang={lang} className="flex flex-1 flex-col" style={{ backgroundColor: colour }}>
+    <div lang={lang} className="isolate flex flex-1 flex-col overflow-x-clip" style={{ backgroundColor: colour }}>
       {children}
     </div>
   );
