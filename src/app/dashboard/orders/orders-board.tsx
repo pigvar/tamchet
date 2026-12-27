@@ -201,8 +201,10 @@ function OrderCard({ order, shop, now, holdMinutes, words }: CardProps) {
   const mainWords: Partial<Record<OrderAction, string>> = { ready: buttons.ready, done: buttons.done, refunded: buttons.refunded };
   const finished = !isActive(order.status);
   const methodWords: Record<PaidBy, string> = { khqr: "KHQR", cash: words.orders.cash };
-  // What the customer chose comes first, so the usual tap is the big black button.
-  const paidByButtons = order.paymentMethod === "khqr" ? PAID_BY : [...PAID_BY].reverse();
+  // Chose KHQR: one clear button, with cash as the small exception. Chose the counter:
+  // both, cash first, because they may scan the shop's KHQR there and only staff know.
+  const choseKhqr = order.paymentMethod === "khqr";
+  const paidByButtons = [...PAID_BY].reverse();
   const otherPaidBy: PaidBy = order.paidBy === "khqr" ? "cash" : "khqr";
   const refund = needsRefund(order);
   const paymentText = refund
@@ -275,7 +277,15 @@ function OrderCard({ order, shop, now, holdMinutes, words }: CardProps) {
       {order.status === "cancelled" && order.cancelReason ? <p className="text-sm text-red-700">{t(words.orders.reason, { reason: cancelReasonText(order.cancelReason, words.orders.notPaidInTime) })}</p> : null}
 
       {/* The one big button, or two when staff must say how it was paid */}
-      {main && needsPaidBy(main) ? (
+      {main && needsPaidBy(main) && choseKhqr ? (
+        <button
+          onClick={() => run(main, { paidBy: "khqr" })}
+          disabled={isPending || resting}
+          className="rounded-full bg-ink p-4 text-lg font-bold text-white disabled:opacity-40"
+        >
+          {isPending ? "..." : main === "paidDone" ? buttons.khqrReceivedDone : buttons.khqrReceived}
+        </button>
+      ) : main && needsPaidBy(main) ? (
         <div className="flex flex-col gap-1">
           <p className="text-sm font-semibold">{main === "paidDone" ? words.orders.paidDoneWith : words.orders.paidWith}</p>
           <div className="grid grid-cols-2 gap-2">
@@ -308,7 +318,23 @@ function OrderCard({ order, shop, now, holdMinutes, words }: CardProps) {
             {buttons.start}
           </button>
         ) : null}
-        {order.status !== "cancelled" && order.paymentStatus === "unpaid" && !(main && needsPaidBy(main)) ? (
+        {order.status !== "cancelled" && order.paymentStatus === "unpaid" && choseKhqr ? (
+          <>
+            {main && needsPaidBy(main) ? null : (
+              <button onClick={() => run("paid", { paidBy: "khqr" })} disabled={isPending || resting} className={SMALL_BUTTON}>
+                {buttons.khqrReceived}
+              </button>
+            )}
+            <button
+              onClick={() => run(main && needsPaidBy(main) ? main : "paid", { paidBy: "cash" })}
+              disabled={isPending || resting}
+              className={SMALL_BUTTON}
+            >
+              {main === "paidDone" ? buttons.cashInsteadDone : buttons.cashInstead}
+            </button>
+          </>
+        ) : null}
+        {order.status !== "cancelled" && order.paymentStatus === "unpaid" && !choseKhqr && !(main && needsPaidBy(main)) ? (
           <span className="flex flex-wrap items-center gap-2">
             {words.orders.paidWith}
             {paidByButtons.map((paidBy) => (
