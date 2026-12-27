@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { formatPrice, type Currency } from "@/lib/money";
+import { rememberOrder } from "@/lib/my-orders";
 import {
   ORDER_STEPS,
   cambodiaTime,
@@ -45,6 +46,9 @@ export function OrderStatusLive({ slug, initial, initialWait, shop, words, menuL
   const finished = isFinal(order.status);
   const refundPending = order.status === "cancelled" && order.paymentStatus === "paid";
   const stopUpdating = finished && !refundPending;
+
+  // So the menu can show the way back to this order.
+  useEffect(() => rememberOrder(slug, order.orderId, order.queueNumber), [slug, order.orderId, order.queueNumber]);
 
   useEffect(() => {
     if (stopUpdating) return;
